@@ -1,0 +1,92 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FAF8F5;
+    color: #2C2925;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gold text-white font-sans font-medium px-8 py-4 rounded-none tracking-wide transition-all duration-300 hover:bg-gold-light hover:shadow-lg active:scale-95 inline-block;
+  }
+
+  .btn-secondary {
+    @apply border border-charcoal text-charcoal font-sans font-medium px-8 py-4 rounded-none tracking-wide transition-all duration-300 hover:bg-charcoal hover:text-cream inline-block;
+  }
+
+  .btn-outline-gold {
+    @apply border border-gold text-gold font-sans font-medium px-8 py-4 rounded-none tracking-wide transition-all duration-300 hover:bg-gold hover:text-white inline-block;
+  }
+
+  .section-label {
+    @apply text-gold font-sans font-medium text-xs tracking-widest2 uppercase;
+  }
+
+  .section-heading {
+    @apply font-serif text-charcoal leading-tight;
+  }
+
+  .gold-divider {
+    @apply w-12 h-0.5 bg-gold;
+  }
+
+  .card-premium {
+    @apply bg-white border border-cream-border p-8 transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+}
+
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4A853;
+  border-radius: 3px;
+}
